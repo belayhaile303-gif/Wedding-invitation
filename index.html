@@ -1,1 +1,543 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ፌቨን ጉልማ & በላይ ሀይሌ</title>
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Noto Sans Ethiopic',sans-serif;
+  background:#fffaf7;
+  color:#382b2f;
+  line-height:1.7;
+}
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:10;
+  background:rgba(255,250,247,.92);
+  backdrop-filter:blur(12px);
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eadbdd;
+}
+
+.logo{
+  font-weight:700;
+  color:#8f5962;
+}
+
+button{
+  border:1px solid #d9bfc3;
+  background:white;
+  color:#68444b;
+  padding:9px 15px;
+  border-radius:30px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:100px 20px 60px;
+  background:
+    radial-gradient(circle at top,#f8e7e8,transparent 45%),
+    #fffaf7;
+}
+
+.hero-box{
+  max-width:800px;
+  border:1px solid #eadbdd;
+  border-radius:35px;
+  padding:55px 25px;
+  width:100%;
+}
+
+.small{
+  color:#9a5d68;
+  font-weight:600;
+  letter-spacing:.05em;
+}
+
+h1{
+  font-family:'Playfair Display','Noto Sans Ethiopic',serif;
+  font-size:clamp(42px,10vw,78px);
+  line-height:1.2;
+  margin:25px 0;
+}
+
+.heart{
+  color:#a55d68;
+}
+
+.date{
+  color:#75696c;
+  font-size:18px;
+}
+
+.main-button{
+  display:inline-block;
+  margin-top:28px;
+  background:#985c67;
+  color:white;
+  padding:13px 25px;
+  border-radius:30px;
+  text-decoration:none;
+}
+
+section{
+  padding:75px 20px;
+}
+
+.container{
+  max-width:950px;
+  margin:auto;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.title h2{
+  font-family:'Playfair Display','Noto Sans Ethiopic',serif;
+  font-size:35px;
+  color:#51373c;
+}
+
+.title p{
+  color:#766a6d;
+  margin-top:8px;
+}
+
+.details{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card{
+  background:white;
+  border:1px solid #eadbdd;
+  border-radius:22px;
+  padding:25px 15px;
+  text-align:center;
+  box-shadow:0 12px 35px rgba(80,45,50,.06);
+}
+
+.icon{
+  font-size:30px;
+}
+
+.card strong{
+  display:block;
+  margin-top:8px;
+  color:#704850;
+}
+
+.photo-main{
+  height:430px;
+  border-radius:28px;
+  background:linear-gradient(135deg,#efdcdc,#faf0ea);
+  border:1px solid #eadbdd;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#806d71;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.photo{
+  height:210px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#f1dddd,#f9eee8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#806d71;
+  border:1px solid #eadbdd;
+}
+
+.rsvp{
+  max-width:600px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:25px;
+  border:1px solid #eadbdd;
+  box-shadow:0 15px 40px rgba(80,45,50,.07);
+}
+
+label{
+  display:block;
+  margin-bottom:7px;
+  font-weight:600;
+}
+
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #d9cacc;
+  border-radius:14px;
+  font-family:inherit;
+  margin-bottom:18px;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.option{
+  border:1px solid #eadbdd;
+  border-radius:14px;
+  padding:12px;
+  cursor:pointer;
+}
+
+.option input{
+  width:auto;
+  margin:0 6px 0 0;
+}
+
+.submit{
+  width:100%;
+  background:#985c67;
+  color:white;
+  border:none;
+  padding:14px;
+  border-radius:30px;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:600;
+}
+
+.message{
+  display:none;
+  margin-top:18px;
+  background:#f6e8e9;
+  padding:15px;
+  border-radius:15px;
+  text-align:center;
+}
+
+footer{
+  text-align:center;
+  padding:45px 20px;
+  border-top:1px solid #eadbdd;
+  color:#75696c;
+}
+
+@media(max-width:650px){
+  .details{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .photo-main{height:330px}
+  .photo{height:160px}
+  .options{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo" id="logo">የሠርግ ግብዣ</div>
+  <button onclick="changeLanguage()" id="languageButton">English</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-box">
+    <div class="small" id="welcome">
+      በፍቅር እና በደስታ እንጋብዛችኋለን
+    </div>
+
+    <h1>
+      ፌቨን ጉልማ
+      <span class="heart">♥</span>
+      <br>
+      በላይ ሀይሌ
+    </h1>
+
+    <div class="date">
+      ግንቦት 15, 2019<br>
+      May 23, 2027<br>
+      12:00 PM
+    </div>
+
+    <a href="#rsvp" class="main-button" id="rsvpButton">
+      RSVP ለማድረግ
+    </a>
+  </div>
+</section>
+
+<section>
+<div class="container">
+
+  <div class="title">
+    <h2 id="detailsTitle">የሠርጉ ዝርዝሮች</h2>
+    <p id="detailsText">
+      ይህንን ልዩ ቀን ከእኛ ጋር ያክብሩ
+    </p>
+  </div>
+
+  <div class="details">
+
+    <div class="card">
+      <div class="icon">📅</div>
+      <strong>ግንቦት 15, 2019</strong>
+      May 23, 2027
+    </div>
+
+    <div class="card">
+      <div class="icon">🕛</div>
+      <strong>12:00 PM</strong>
+      <span id="timeText">የአካባቢው ሰዓት</span>
+    </div>
+
+    <div class="card">
+      <div class="icon">📍</div>
+      <strong>Yasomesa Hotel</strong>
+      <span id="venueText">የሠርጉ ቦታ</span>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+
+  <div class="title">
+    <h2 id="photoTitle">የሙሽራዎቹ ፎቶ</h2>
+    <p id="photoText">የእኛ ዋና ፎቶ በኋላ እዚህ ይገባል</p>
+  </div>
+
+  <div class="photo-main">
+    📷<br>
+    <span id="mainPhotoText">
+      የሙሽራዎቹ ፎቶ ቦታ
+    </span>
+  </div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+  <div class="title">
+    <h2 id="galleryTitle">የፎቶ ማዕከል</h2>
+    <p id="galleryText">
+      የራሳችንን ፎቶዎች በኋላ እንጨምራለን
+    </p>
+  </div>
+
+  <div class="gallery">
+    <div class="photo">📷<br>Photo 1</div>
+    <div class="photo">📷<br>Photo 2</div>
+    <div class="photo">📷<br>Photo 3</div>
+    <div class="photo">📷<br>Photo 4</div>
+    <div class="photo">📷<br>Photo 5</div>
+    <div class="photo">📷<br>Photo 6</div>
+  </div>
+
+</div>
+</section>
+
+<section id="rsvp">
+<div class="container">
+
+  <div class="title">
+    <h2 id="rsvpTitle">RSVP ማድረጊያ</h2>
+    <p id="rsvpText">
+      እባክዎ ለእርስዎ ብቻ አንድ ምላሽ ይላኩ።
+      አንድ RSVP = አንድ ሰው።
+    </p>
+  </div>
+
+  <div class="rsvp">
+
+    <form id="rsvpForm">
+
+      <label for="name" id="nameLabel">ሙሉ ስም</label>
+      <input type="text" id="name" required>
+
+      <label id="attendanceLabel">
+        በሠርጉ ላይ ይገኛሉ?
+      </label>
+
+      <div class="options">
+
+        <label class="option">
+          <input type="radio" name="attendance" value="yes" required>
+          <span id="yesText">✅ እገኛለሁ</span>
+        </label>
+
+        <label class="option">
+          <input type="radio" name="attendance" value="no">
+          <span id="noText">❌ አልገኝም</span>
+        </label>
+
+      </div>
+
+      <button class="submit" type="submit" id="submitButton">
+        ምላሽ ላክ
+      </button>
+
+    </form>
+
+    <div class="message" id="message"></div>
+
+  </div>
+
+</div>
+</section>
+
+<footer>
+  <strong>ፌቨን ጉልማ ♥ በላይ ሀይሌ</strong>
+  <br>
+  ግንቦት 15, 2019 · May 23, 2027
+</footer>
+
+<script>
+
+let language = "am";
+
+const translations = {
+  am:{
+    logo:"የሠርግ ግብዣ",
+    button:"English",
+    welcome:"በፍቅር እና በደስታ እንጋብዛችኋለን",
+    rsvpButton:"RSVP ለማድረግ",
+    detailsTitle:"የሠርጉ ዝርዝሮች",
+    detailsText:"ይህንን ልዩ ቀን ከእኛ ጋር ያክብሩ",
+    time:"የአካባቢው ሰዓት",
+    venue:"የሠርጉ ቦታ",
+    photoTitle:"የሙሽራዎቹ ፎቶ",
+    photoText:"የእኛ ዋና ፎቶ በኋላ እዚህ ይገባል",
+    mainPhoto:"የሙሽራዎቹ ፎቶ ቦታ",
+    galleryTitle:"የፎቶ ማዕከል",
+    galleryText:"የራሳችንን ፎቶዎች በኋላ እንጨምራለን",
+    rsvpTitle:"RSVP ማድረጊያ",
+    rsvpText:"እባክዎ ለእርስዎ ብቻ አንድ ምላሽ ይላኩ። አንድ RSVP = አንድ ሰው።",
+    name:"ሙሉ ስም",
+    attendance:"በሠርጉ ላይ ይገኛሉ?",
+    yes:"✅ እገኛለሁ",
+    no:"❌ አልገኝም",
+    submit:"ምላሽ ላክ",
+    accepted:"ስለ ምላሽዎ እናመሰግናለን! በዚህ ልዩ ቀን ከእኛ ጋር ስለሚሆኑ ደስተኞች ነን። ❤️",
+    declined:"ስለ ምላሽዎ እናመሰግናለን። ❤️"
+  },
+
+  en:{
+    logo:"Wedding Invitation",
+    button:"አማርኛ",
+    welcome:"With love and joy, we invite you",
+    rsvpButton:"RSVP",
+    detailsTitle:"Wedding Details",
+    detailsText:"Celebrate this special day with us",
+    time:"Local time",
+    venue:"Wedding venue",
+    photoTitle:"The Couple",
+    photoText:"Our main photo will be added here",
+    mainPhoto:"Couple photo",
+    galleryTitle:"Photo Gallery",
+    galleryText:"Our personal photos will be added later",
+    rsvpTitle:"RSVP",
+    rsvpText:"Please submit one response for yourself. One RSVP = one guest.",
+    name:"Full name",
+    attendance:"Will you attend the wedding?",
+    yes:"✅ I will attend",
+    no:"❌ I cannot attend",
+    submit:"Send RSVP",
+    accepted:"Thank you for your RSVP! We are happy to celebrate this special day with you. ❤️",
+    declined:"Thank you for letting us know. ❤️"
+  }
+};
+
+function changeLanguage(){
+
+  language = language === "am" ? "en" : "am";
+
+  const t = translations[language];
+
+  document.getElementById("logo").textContent=t.logo;
+  document.getElementById("languageButton").textContent=t.button;
+  document.getElementById("welcome").textContent=t.welcome;
+  document.getElementById("rsvpButton").textContent=t.rsvpButton;
+  document.getElementById("detailsTitle").textContent=t.detailsTitle;
+  document.getElementById("detailsText").textContent=t.detailsText;
+  document.getElementById("timeText").textContent=t.time;
+  document.getElementById("venueText").textContent=t.venue;
+  document.getElementById("photoTitle").textContent=t.photoTitle;
+  document.getElementById("photoText").textContent=t.photoText;
+  document.getElementById("mainPhotoText").textContent=t.mainPhoto;
+  document.getElementById("galleryTitle").textContent=t.galleryTitle;
+  document.getElementById("galleryText").textContent=t.galleryText;
+  document.getElementById("rsvpTitle").textContent=t.rsvpTitle;
+  document.getElementById("rsvpText").textContent=t.rsvpText;
+  document.getElementById("nameLabel").textContent=t.name;
+  document.getElementById("attendanceLabel").textContent=t.attendance;
+  document.getElementById("yesText").textContent=t.yes;
+  document.getElementById("noText").textContent=t.no;
+  document.getElementById("submitButton").textContent=t.submit;
+}
+
+document.getElementById("rsvpForm").addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  const name=document.getElementById("name").value.trim();
+  const attendance=document.querySelector('input[name="attendance"]:checked').value;
+
+  const response={
+    name:name,
+    attendance:attendance,
+    guests:attendance==="yes" ? 1 : 0,
+    date:new Date().toISOString()
+  };
+
+  const existing=JSON.parse(localStorage.getItem("weddingRSVPs") || "[]");
+
+  existing.push(response);
+
+  localStorage.setItem("weddingRSVPs",JSON.stringify(existing));
+
+  const message=document.getElementById("message");
+
+  message.style.display="block";
+
+  message.textContent =
+    attendance==="yes"
+    ? translations[language].accepted
+    : translations[language].declined;
+
+  document.getElementById("rsvpForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>
